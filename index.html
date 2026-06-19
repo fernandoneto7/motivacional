@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mensagem Motivacional Diária</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: transparent;
+  }
+
+  .mot-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    max-width: 600px;
+  }
+
+  .mot-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .mot-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mot-label::before {
+    content: "★";
+    font-size: 13px;
+  }
+
+  .mot-quote {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .mot-author {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 18px;
+  }
+
+  .mot-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+  }
+
+  .mot-date {
+    font-size: 12px;
+    color: #aaa;
+  }
+
+  .mot-btn {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s;
+  }
+
+  .mot-btn:hover { background: #f5f5f5; }
+</style>
+</head>
+<body>
+
+<div class="mot-card" id="mot-card">
+  <div class="mot-accent" id="mot-accent"></div>
+  <p class="mot-label">Mensagem do dia</p>
+  <p class="mot-quote" id="mot-quote"></p>
+  <p class="mot-author" id="mot-author"></p>
+  <div class="mot-footer">
+    <span class="mot-date" id="mot-date"></span>
+    <button class="mot-btn" id="mot-btn" onclick="shareMsg()">
+      &#x2398; Compartilhar
+    </button>
+  </div>
+</div>
+
+<script>
+var mensagens = [
+  { texto: "O sucesso é a soma de pequenos esforços repetidos dia após dia.", autor: "Robert Collier", cor: "#185FA5" },
+  { texto: "A qualidade nunca é um acidente; é sempre o resultado de um esforço inteligente.", autor: "John Ruskin", cor: "#0F6E56" },
+  { texto: "Nada é particularmente difícil se você dividir em pequenas tarefas.", autor: "Henry Ford", cor: "#533AB7" },
+  { texto: "O trabalho em equipe é o combustível que permite a pessoas comuns atingir resultados incomuns.", autor: "Andrew Carnegie", cor: "#993C1D" },
+  { texto: "A única maneira de fazer um excelente trabalho é amar o que você faz.", autor: "Steve Jobs", cor: "#185FA5" },
+  { texto: "Você não precisa ser ótimo para começar, mas precisa começar para ser ótimo.", autor: "Zig Ziglar", cor: "#3B6D11" },
+  { texto: "Acredite que você pode e você já está na metade do caminho.", autor: "Theodore Roosevelt", cor: "#0F6E56" },
+  { texto: "A persistência é o caminho do êxito.", autor: "Charles Chaplin", cor: "#854F0B" },
+  { texto: "Grandes conquistas são realizadas por pessoas que acreditam que algo dentro delas é superior às circunstâncias.", autor: "Bruce Lee", cor: "#533AB7" },
+  { texto: "O segredo para ir em frente é começar.", autor: "Mark Twain", cor: "#185FA5" },
+  { texto: "Cada dia é uma nova oportunidade de melhorar e fazer diferença.", autor: "Desconhecido", cor: "#993C1D" },
+  { texto: "Sozinhos vamos mais rápido, juntos vamos mais longe.", autor: "Provérbio Africano", cor: "#0F6E56" },
+  { texto: "A excelência não é uma ação, mas um hábito.", autor: "Aristóteles", cor: "#533AB7" },
+  { texto: "Não espere por uma crise para descobrir o que é importante em sua vida.", autor: "Platão", cor: "#3B6D11" },
+  { texto: "Seu esforço de hoje é o seu resultado de amanhã.", autor: "Desconhecido", cor: "#185FA5" },
+  { texto: "Faça com amor e competência o que você faz, e o reconhecimento virá.", autor: "Desconhecido", cor: "#854F0B" },
+  { texto: "Problemas são oportunidades de mostrar o que você é capaz.", autor: "Duke Ellington", cor: "#993C1D" },
+  { texto: "Contribua mais do que você critica e você terá feito mais do que a maioria.", autor: "Desconhecido", cor: "#0F6E56" },
+  { texto: "Quando a equipe trabalha bem unida, as montanhas viram colinas.", autor: "Desconhecido", cor: "#533AB7" },
+  { texto: "A diferença entre o ordinário e o extraordinário é esse pequeno 'extra'.", autor: "Jimmy Johnson", cor: "#3B6D11" },
+  { texto: "Seja a energia que você quer atrair.", autor: "Desconhecido", cor: "#185FA5" },
+  { texto: "Um passo de cada vez já é suficiente para mim.", autor: "Martin Luther King Jr.", cor: "#854F0B" },
+  { texto: "A determinação de hoje é a vitória de amanhã.", autor: "Desconhecido", cor: "#0F6E56" },
+  { texto: "O talento vence partidas, mas só o trabalho em equipe ganha campeonatos.", autor: "Michael Jordan", cor: "#993C1D" },
+  { texto: "Nunca é tarde demais para ser o que você poderia ter sido.", autor: "George Eliot", cor: "#533AB7" },
+  { texto: "Disciplina é a ponte entre metas e realização.", autor: "Jim Rohn", cor: "#3B6D11" },
+  { texto: "Cada experiência na sua vida foi projetada para moldar você e elevá-lo.", autor: "Desconhecido", cor: "#185FA5" },
+  { texto: "Não importa quão devagar você vá, contanto que não pare.", autor: "Confúcio", cor: "#854F0B" },
+  { texto: "O maior erro que você pode cometer é ter medo de cometer um.", autor: "Elbert Hubbard", cor: "#993C1D" },
+  { texto: "Você é mais forte do que imagina, mais corajoso do que parece e mais inteligente do que pensa.", autor: "A.A. Milne", cor: "#0F6E56" },
+  { texto: "Transforme obstáculos em degraus e suba.", autor: "Desconhecido", cor: "#533AB7" }
+];
+
+function getDayIndex() {
+  var now = new Date();
+  var start = new Date(now.getFullYear(), 0, 0);
+  var diff = now - start;
+  var dayOfYear = Math.floor(diff / 86400000);
+  return dayOfYear % mensagens.length;
+}
+
+function formatDate() {
+  var d = new Date();
+  var str = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function render() {
+  var idx = getDayIndex();
+  var m = mensagens[idx];
+  document.getElementById('mot-quote').textContent = '\u201c' + m.texto + '\u201d';
+  document.getElementById('mot-author').textContent = '\u2014 ' + m.autor;
+  document.getElementById('mot-accent').style.background = m.cor;
+  document.getElementById('mot-date').textContent = formatDate();
+}
+
+function shareMsg() {
+  var idx = getDayIndex();
+  var m = mensagens[idx];
+  var texto = '\u201c' + m.texto + '\u201d \u2014 ' + m.autor;
+  var btn = document.getElementById('mot-btn');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(texto).then(function() {
+      btn.textContent = '✓ Copiado!';
+      setTimeout(function() { btn.innerHTML = '&#x2398; Compartilhar'; }, 2000);
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = texto;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copiado!';
+    setTimeout(function() { btn.innerHTML = '&#x2398; Compartilhar'; }, 2000);
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
